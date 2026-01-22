@@ -14,6 +14,59 @@ Samuel Jonsson \\
 Markov Processes (1MS012) \\
 Home assignment \#1
 
-\vspace{1cm} % adjust if you want extra gap
+\vspace{1cm}
+
+\begin{problem}
+A Markov chain, $(X_n)_{n_0}^\infty$, with state-space $S = \{ 0,1,2\}$ has transition probabilities
+\[
+p_{00} = p_{01} = p_{11} = p_{12} = p_{20} = p_{22} = 1/2.
+\]
+Suppose $\Prob(X_0 = 0) = \Prob(X_0 = 1) = \Prob(X_0 = 2) = 1/3$. Determine $\Prob(X_2 = 0, X_4 = 0)$.
+\end{problem}
+
+\begin{solution}
+We begin by rewriting $\Prob(X_2 = 0, X_4 = 0)$ as 
+\[
+\Prob(X_2 = 0, X_4 = 0) = \Prob(X_4 = 0 \given X_2 = 0) \cdot \Prob(X_2 = 0)
+\]
+
+It is easy to find $\Prob(X_4 = 0 \given X_2 = 0)$, since the only possible path is $X_2 = 0 \to X_3 = 0 \to X_4 = 0$, which conditioned on $X_2 = 0$ happens with probability $1/4$. To find $\Prob(X_2 = 0)$ one approach is to find $\bm{P}^{(2)}$. Letting
+\[
+\bm{P} = \begin{pmatrix}
+    1/2 & 1/2 & 0 \\
+    0 & 1/2 & 1/2 \\
+    1/2 & 0 & 1/2
+\end{pmatrix},
+\] 
+we see that
+\[
+\bm{P}^{(2)} = \begin{pmatrix}
+    1/4 & 1/2 & 1/4 \\
+    1/4 & 1/4 & 1/2 \\
+    1/2 & 1/4 & 1/4
+\end{pmatrix}
+\]
+We can now find $\Prob(X_2 = 0) = \bm{\mu} \cdot \bm{P}^{(2)}$ where $\bm{\mu} = \begin{pmatrix}
+    1/3 & 1/3 & 1/3
+\end{pmatrix}$ is the vector of initial probabilities. So:
+\begin{align*}
+\Prob(X_2 = 0) &= \bm{\mu} \cdot \bm{P}^{(2)} = \begin{pmatrix}
+    1/3 & 1/3 & 1/3
+\end{pmatrix} \cdot \begin{pmatrix}
+    1/4 & 1/2 & 1/4 \\
+    1/4 & 1/4 & 1/2 \\
+    1/2 & 1/4 & 1/4
+\end{pmatrix} \\
+&= \begin{pmatrix}
+    1/3 & 1/3 & 1/3
+\end{pmatrix}
+\end{align*}
+From which we can read that $\Prob(X_2 = 0) = 1/3$. So in total we have that 
+\[
+\Prob(X_2 = 0, X_4 = 0) = 1/4 \cdot 1/3 = 1/12.
+\]
+
+\end{solution}
+
 
 \end{document}
