@@ -1,0 +1,72 @@
+% mymathops.tex
+% Load amsmath package if not loaded in main.tex (otherwise omit this line)
+\usepackage{amssymb}
+\usepackage{dsfont}
+
+% Common math operators in statistics/probability
+\DeclareMathOperator{\E}{\mathbb{E}}        % Expected value
+\DeclareMathOperator{\Var}{Var}             % Variance
+\DeclareMathOperator{\Cov}{Cov}             % Covariance
+\DeclareMathOperator{\Corr}{Corr}           % Correlation
+\DeclareMathOperator{\Prob}{\mathbb{P}}               % Probability
+\DeclareMathOperator{\Binomial}{Bin}        % Binomial distribution
+\DeclareMathOperator{\Normal}{\mathcal{N}}  % Normal distribution
+\DeclareMathOperator{\Bernoulli}{Bern}      % Bernoulli distribution
+\DeclareMathOperator{\Poisson}{Pois}        % Poisson distribution
+\DeclareMathOperator{\Uniform}{U}
+\DeclareMathOperator{\Geometric}{Geom}
+\DeclareMathOperator{\Beta}{Beta}
+\DeclareMathOperator{\GammaD}{Gamma}
+\DeclareMathOperator{\SE}{SE}
+\DeclareMathOperator{\NegBin}{NB}
+\DeclareMathOperator{\Weibull}{Weibull}
+\DeclareMathOperator{\Exponential}{Exp}
+
+
+\newcommand{\given}{\; | \;}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem*{remark}{Remark}
+
+\theoremstyle{plain}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem*{solution}{Solution}
+
+\newtheoremstyle{break}
+  {\topsep}{\topsep}%
+  {\bfseries}{}%
+  {\newline}{}%
+\theoremstyle{break}
+\newtheorem{alg}{Algorithm}[section]
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\tcbuselibrary{breakable} % Allows page breaks in the box
+
+
+
+\newcounter{algcount} % separate counter for algorithms
+\renewcommand{\thealgcount}{\arabic{algcount}} % how it prints
+
+\newtcolorbox{algbox}[2][]{
+  breakable,
+  colback=white, colframe=black,
+  fonttitle=\bfseries,
+  title=Algorithm~\refstepcounter{algcount}\thealgcount: #2,
+  #1
+}
+
+\newtcbtheorem{algbox2}{Algorithm}%
+{colback=white, colframe=black, fonttitle=\bfseries, breakable}{alg}
+
+
+
+% shorthand commands
+\newcommand{\note}[1]{\pdfmargincomment{#1}}
+\newcommand{\highlight}[2][]{\pdfmarkupcomment[markup=Highlight,#1]{#2}{#1}}
+\newcommand{\Rlogo}{\protect\includegraphics[height=1.8ex,keepaspectratio]{Rlogo.png}}
