@@ -104,4 +104,31 @@ From which we can read that $\Prob(X_2 = 0) = 1/3$. So in total we have that
 \end{solution}
 
 
+\begin{problem}
+
+\end{problem}
+
+\begin{solution}
+    We begin by noticing a few things about this MC. First, we let $S$ be the set of permutations of $\{1, \dots, 52\}$ with cardinality $|S| = 52!$. In particular, we emphasize that $S$ is finite. Secondly, note that from any permutation $j$ we can easily reach any permutation $k$ by simply drawing cards in reverse order of $k$. As such, $j \leftrightarrow k, \; \forall j, k \in S$ and we see that $S$ is irreducible. Further, Lemma 6.3.5 in Grimmet \& Stirzaker tells us that if $S$ is finite, then all recurrent states are positively recurrent. Now, Theorem 6.3.3 from Grimmet \& Stirzaker states that an irreducible chain has a stationary distribution $\pi$ iff all states are positive recurrent, and that $\pi$ is unique in this case. 
+
+    So we know that $\pi$ exists and is unique, and we try to find $\pi_j$ s.t.
+    \[
+    \pi_j = \sum_{i \in S}\pi_i P_{ij}, \quad \forall i, j \in S
+    \] 
+    Intuitively, we might believe that in the long run all permutations are equally likely, i.e. that $\pi_i = C$ for all $i$ and for some constant $C$. This would give us
+    \[
+        C = \sum_{i \in S} C P_{ij} \iff C = C \sum_{i \in S} P_{ij}
+    \] 
+    which holds iff the column sums $\sum_{i \in S} P_{ij} = 1$ for all $j$. But note, for each permutation $k$, there are (counting $k$ itself) 52 permutations that communicate with $k$; the permutations that look like $k$, except one card is misplaced and should be removed and put on the top. And the transition probability from these 52 permutations to $k$ is exactly $1/52$; the probability of picking the one misplaced card. So the column sum is $52 \cdot 1/52 = 1$ for all columns.
+
+    Now since $\sum_{i \in S} \pi_i = 1$ and all $\pi_i = C$, we get $52! \cdot C = 1 \implies C = 1/52!$. This is a stationary distribution, and we know that it is unique. Then, the expected return time to some initial state $T_1$ is 
+    \[
+    \E[T_{11}] = 1/\pi_1 = 1/(1/52!) = 52! 
+    \]
+    seconds. Or $2.55 \cdot 10^{60}$ years.
+
+\end{solution}
+
+
+
 \end{document}
